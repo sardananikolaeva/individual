@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учимся вместе — Learn together</title>
+<style>
+:root{
+  --bg:#F7F3EC; --card:#fff; --ink:#26302A; --muted:#6E7C72;
+  --green:#3F8A62; --green-l:#E6F2EA; --orange:#DB8444; --orange-l:#FBEDE0;
+  --blue:#4B7FB5; --blue-l:#E7F0F9; --gold:#E0A526; --gold-l:#FDF3D7;
+  --line:#E2DBCD; --radius:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif;
+  background:var(--bg); color:var(--ink); font-size:19px; line-height:1.45;
+  -webkit-text-size-adjust:100%; padding-bottom:40px;
+}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.en{color:var(--muted);font-size:.72em;font-weight:500;display:block}
+
+/* ---- top bar ---- */
+.topbar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:#fff;border-bottom:3px solid var(--green-l);
+}
+.brand{flex:1;font-weight:700;font-size:18px;line-height:1.1}
+.top-reward{
+  display:flex;align-items:center;gap:6px;background:var(--gold-l);
+  border:2px solid #F0D48A;border-radius:14px;padding:6px 12px;font-weight:800;
+  font-size:17px;color:#8A6412;white-space:nowrap;
+}
+.iconbtn{width:54px;height:54px;border-radius:16px;background:var(--green-l);
+  display:grid;place-items:center;font-size:26px;transition:transform .12s;flex:none}
+.iconbtn:active{transform:scale(.93)}
+
+main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+
+/* ---- home ---- */
+.hero{text-align:center;margin:14px 0 18px}
+.hero-emoji{font-size:64px;line-height:1}
+.hero h2{margin:6px 0 0;font-size:26px}
+
+/* ---- rewards ---- */
+.rewards-block{
+  background:linear-gradient(180deg,#FFFDF5,#FFF9E8);
+  border:3px solid #F0D48A;border-radius:var(--radius);padding:18px;margin-bottom:20px;
+}
+.rewards-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.rewards-head h2{margin:0;font-size:21px;color:#7A5911}
+.rewards-stars{font-weight:800;color:#A9761C;font-size:18px}
+.reward-bar{height:16px;background:#F3E5BE;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.reward-bar-fill{height:100%;background:linear-gradient(90deg,#E9B949,#D89B22);border-radius:99px;transition:width .4s}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.badge{
+  background:#fff;border:2px dashed #E5D3A1;border-radius:14px;padding:10px 8px;
+  text-align:center;opacity:.55;transition:all .25s;
+}
+.badge.earned{opacity:1;border-style:solid;border-color:#E0A526;box-shadow:0 3px 0 #EBD08A}
+.badge .bico{font-size:30px;line-height:1.1}
+.badge .btitle{font-size:13px;font-weight:700;margin-top:4px;color:#6B5215}
+.badge .ben{font-size:11px;color:var(--muted)}
+
+/* ---- menu ---- */
+.menu{display:grid;gap:14px}
+.mcard{
+  display:flex;align-items:center;gap:16px;width:100%;text-align:left;
+  background:#fff;border:3px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:0 3px 0 var(--line);transition:transform .12s,box-shadow .12s;
+}
+.mcard:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.mcard .mico{font-size:40px;line-height:1}
+.mcard .mtitle{font-weight:700;font-size:21px}
+.mcard .msub{font-size:15px;color:var(--muted)}
+.mcard .mstate{margin-left:auto;font-size:26px;color:var(--green)}
+
+/* ---- task ---- */
+.task{background:#fff;border-radius:var(--radius);padding:20px;border:3px solid var(--line)}
+.steps{font-size:15px;color:var(--muted);font-weight:600;margin-bottom:10px}
+.instr{background:var(--green-l);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.iru{font-weight:700;font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ien{font-size:15px;color:var(--muted);margin-top:4px}
+.say{background:#fff;border-radius:12px;width:44px;height:44px;display:grid;place-items:center;
+  font-size:22px;box-shadow:0 2px 0 var(--line);flex:none}
+.say:active{transform:translateY(2px);box-shadow:none}
+
+/* ---- hint ---- */
+.hintbox{
+  background:#FFF6E5;border:2px dashed #E8C98A;border-radius:14px;
+  padding:10px 14px;font-size:16px;color:#7A5B1E;margin-bottom:16px;
+  display:flex;gap:8px;align-items:flex-start;
+}
+.hintbox b{color:#A9761C}
+.hintbox .hen{display:block;font-size:13px;color:#9A7A3E;margin-top:2px}
+
+/* ---- letters ---- */
+.grid.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.lcard{
+  background:var(--green-l);border-radius:18px;padding:14px;text-align:center;
+  border:3px solid transparent;transition:transform .12s;
+}
+.lcard:active{transform:scale(.97)}
+.lcard.on{border-color:var(--green);background:#fff}
+.big-letter{font-size:34px;font-weight:800;letter-spacing:2px;color:var(--green)}
+.lcard .emoji{font-size:46px;line-height:1.1;margin:4px 0}
+.lcard .word{font-weight:700;font-size:19px}
+.lcard .ru{font-size:14px;color:var(--muted)}
+
+/* ---- reading ---- */
+.bigword{font-size:56px;font-weight:800;text-align:center;letter-spacing:3px;
+  display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0 20px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt{background:var(--blue-l);border-radius:18px;padding:18px;font-size:56px;line-height:1;
+  transition:transform .12s;border:3px solid transparent}
+.opt:active{transform:scale(.95)}
+.opt.ok{border-color:var(--green);background:var(--green-l)}
+.opt.no{border-color:var(--orange);background:var(--orange-l)}
+.opt.wordopt{font-size:30px;font-weight:800;letter-spacing:1px}
+
+.fb{min-height:34px;margin-top:16px;font-weight:700;text-align:center;font-size:19px}
+.fb.ok{color:var(--green)}
+.fb.warn{color:var(--orange)}
+
+.next,.primary{display:block;width:100%;margin-top:18px;padding:18px;border-radius:18px;
+  background:var(--green);color:#fff;font-weight:800;font-size:20px;box-shadow:0 4px 0 #2E6B4A}
+.next:disabled{background:#C9D4CD;box-shadow:0 4px 0 #B4C0BA;cursor:not-allowed}
+.next:active:not(:disabled),.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #2E6B4A}
+.hint{text-align:center;font-size:16px;color:var(--muted);margin-top:14px;font-weight:600}
+
+/* ---- numbers ---- */
+.count-emojis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:44px;margin:14px 0 22px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mitem{padding:16px;border-radius:16px;background:var(--blue-l);font-size:28px;font-weight:800;
+  text-align:center;transition:transform .12s}
+.mitem:active{transform:scale(.96)}
+.mitem.word{font-size:22px}
+.mitem.sel{outline:4px solid var(--blue)}
+.mitem.done{background:var(--green-l);color:var(--green);opacity:.55;pointer-events:none}
+
+.slots{display:flex;gap:10px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.slot{width:56px;height:64px;border-radius:14px;border:3px dashed var(--line);display:grid;place-items:center;
+  font-size:30px;font-weight:800;background:#fff}
+.slot.filled{border-style:solid;border-color:var(--green);background:var(--green-l)}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.tile{width:56px;height:64px;border-radius:14px;background:var(--orange-l);font-size:28px;font-weight:800;
+  display:grid;place-items:center;box-shadow:0 3px 0 #E9D3BE;transition:transform .1s}
+.tile:active{transform:translateY(2px);box-shadow:none}
+.tile.used{opacity:.25;pointer-events:none}
+.ghost{display:block;margin:14px auto 0;padding:12px 20px;border-radius:14px;background:#fff;
+  border:3px solid var(--line);font-weight:700}
+
+/* ---- sentence ---- */
+.scheme{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 18px}
+.blk{border-radius:12px;padding:8px 12px;font-weight:800;text-align:center;min-width:68px;font-size:19px}
+.blk small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.b1{background:var(--green-l)} .b2{background:var(--blue-l)}
+.b3{background:var(--orange-l)} .b4{background:#F1E9F7}
+.pic{font-size:74px;text-align:center;line-height:1;margin:10px 0}
+.ru-sent{text-align:center;font-size:20px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.slots.sent .slot{width:auto;min-width:78px;padding:0 14px;font-size:24px}
+
+/* ---- memo ---- */
+.memo{background:var(--blue-l);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.memo summary{font-weight:800;cursor:pointer;font-size:18px;list-style:none}
+.memo summary::-webkit-details-marker{display:none}
+.memo summary::before{content:'▸ ';}
+details[open] summary::before{content:'▾ ';}
+.memo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.memo-item{background:#fff;border-radius:12px;padding:10px;text-align:center}
+.memo-item .en-p{font-size:22px;font-weight:800}
+.memo-item .ru-p{font-size:15px;color:var(--muted)}
+
+/* ---- pronoun fill task ---- */
+.wordbank{
+  display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;
+  background:#F4F8FC;border:2px dashed #A9C4DF;margin-bottom:18px;
+}
+.pchip{
+  padding:10px 18px;border-radius:12px;background:#fff;border:2px solid var(--blue);
+  font-size:24px;font-weight:800;color:var(--blue);box-shadow:0 3px 0 #C7DBF0;
+  transition:transform .1s,background .15s;
+}
+.pchip:active{transform:translateY(2px);box-shadow:none}
+.pchip.sel{background:var(--blue);color:#fff}
+.pchip.used{opacity:.25;pointer-events:none;border-style:dashed;box-shadow:none}
+
+.fill-list{display:grid;gap:12px}
+.fill-row{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:#FBF9F5;border:2px solid var(--line);border-radius:14px;padding:12px 14px;
+}
+.fill-num{font-weight:800;color:var(--muted);font-size:16px;min-width:22px}
+.fill-pick{
+  min-width:86px;height:46px;padding:0 14px;border-radius:12px;border:3px dashed #B9C8D6;
+  background:#fff;font-size:22px;font-weight:800;color:var(--muted);
+  display:inline-grid;place-items:center;transition:all .12s;
+}
+.fill-pick.active{border-color:var(--blue);background:var(--blue-l);color:var(--blue)}
+.fill-pick.filled{border-style:solid;border-color:var(--green);background:var(--green-l);color:var(--green)}
+.fill-pick.ok{border-color:var(--green);background:var(--green-l);color:var(--green)}
+.fill-pick.no{border-color:var(--orange);background:var(--orange-l);color:var(--orange)}
+.fill-text{font-size:21px;font-weight:700;flex:1;min-width:180px}
+.fill-ru{font-size:15px;color:var(--muted);font-weight:500;display:block}
+
+/* ---- results / stats / send ---- */
+.res-table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff;border-radius:16px;overflow:hidden}
+.res-table td{padding:14px;border-bottom:2px solid var(--line)}
+.res-table td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+
+.stats-block,.send-block{
+  margin-top:28px;background:#fff;border-radius:var(--radius);padding:20px;border:3px solid var(--line);
+}
+.stats-block h2,.send-block h2{margin:0 0 6px;font-size:22px}
+.send-block{margin-top:20px}
+.send-sub{font-size:16px;color:var(--muted);margin:0 0 14px}
+.send-sub .en{display:block;font-size:14px;margin-top:2px}
+.send-name{display:grid;gap:6px;font-weight:700;font-size:16px;margin-bottom:14px}
+.send-name input{
+  font-family:inherit;font-size:18px;padding:14px;border-radius:14px;
+  border:2px solid var(--line);background:#FBF9F5;color:var(--ink);
+}
+.send-status{margin-top:12px;text-align:center;font-weight:700;min-height:26px;font-size:18px}
+.send-status.ok{color:var(--green)}
+.send-status.warn{color:var(--orange)}
+
+/* ---- celebrate ---- */
+.celebrate{text-align:center;background:#fff;border-radius:var(--radius);padding:32px 20px;border:3px solid var(--line)}
+.celebrate .big-emoji{font-size:72px;line-height:1}
+.celebrate .score{font-size:20px}
+.stars{font-size:36px;letter-spacing:6px;margin:10px 0}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button id="homeBtn" class="iconbtn" title="На главную">🏠</button>
+  <div class="brand">Учимся вместе <span class="en">Learn together</span></div>
+  <div class="top-reward" id="topReward" title="Награды">⭐ 0</div>
+  <button id="resBtn" class="iconbtn" title="Результаты">📊</button>
+</div>
+
+<main id="app"></main>
+
+<script>
+/* =========================================================
+   УТИЛИТЫ
+   ========================================================= */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app');
+
+const WEB3FORMS_KEY = '1405b676-ad03-4a03-b489-5ac328faa5e7';
+
+function shuffle(a){
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+function randInt(a, b){ return Math.floor(Math.random() * (b - a + 1)) + a; }
+function hintHTML(ru, en){
+  return `<div class="hintbox">💡 <div><b>Подсказка</b> · ${ru}<span class="hen">Hint · ${en}</span></div></div>`;
+}
+
+/* =========================================================
+   ОЗВУЧКА
+   ========================================================= */
+let voices = [];
+function refreshVoices(){
+  try { voices = window.speechSynthesis.getVoices() || []; } catch(e){ voices = []; }
+}
+if ('speechSynthesis' in window){
+  refreshVoices();
+  window.speechSynthesis.onvoiceschanged = refreshVoices;
+}
+function speak(text, lang){
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang  = lang || 'en-US';
+    u.rate  = 0.85;
+    u.pitch = 1.05;
+    const base = u.lang.slice(0, 2).toLowerCase();
+    const v = voices.find(x => x.lang.toLowerCase().replace('_', '-').startsWith(base));
+    if (v) u.voice = v;
+    setTimeout(() => window.speechSynthesis.speak(u), 80);
+  } catch(e){}
+}
+
+/* =========================================================
+   СОСТОЯНИЕ + НАГРАДЫ
+   ========================================================= */
+const state = {
+  playerName: '',
+  results: {
+    phonics:   { label:'Звуки и слова',          correct:0, total:0, done:false },
+    numbers:   { label:'Числа до 10',            correct:0, total:0, done:false },
+    pronouns:  { label:'Личные местоимения',     correct:0, total:0, done:false },
+    sentences: { label:'Простые предложения',    correct:0, total:0, done:false }
+  },
+  rewards: {
+    stars: 0,
+    badges: {
+      phonics:   false,
+      numbers:   false,
+      pronouns:  false,
+      sentences: false,
+      all:       false
+    }
+  }
+};
+
+const BADGE_META = [
+  { key:'phonics',   ico:'📖', title:'Тренер по чтению',   en:'Reading trainer' },
+  { key:'numbers',   ico:'🔢', title:'Знаток чисел',       en:'Number expert' },
+  { key:'pronouns',  ico:'👤', title:'Знаток местоимений', en:'Pronoun expert' },
+  { key:'sentences', ico:'📝', title:'Мастер предложений', en:'Sentence master' },
+  { key:'all',       ico:'🏆', title:'Все разделы',        en:'All sections' }
+];
+
+function updateTopReward(){
+  const el = $('#topReward');
+  if (el) el.textContent = `⭐ ${state.rewards.stars}`;
+}
+
+function awardSection(key){
+  const r = state.results[key];
+  if (!r || r.done) return;
+
+  const pct = r.total ? r.correct / r.total : 0;
+  const earnedStars = Math.max(1, Math.min(3, Math.round(pct * 3)));
+
+  state.rewards.stars += earnedStars;
+  state.rewards.badges[key] = true;
+
+  const allDone = Object.keys(state.results).every(k => state.results[k].done);
+  if (allDone){
+    state.rewards.badges.all = true;
+    state.rewards.stars += 3;
+  }
+
+  updateTopReward();
+  return earnedStars;
+}
+
+function buildStatsMessage(){
+  const name = state.playerName.trim() || 'Ученик';
+  const lines = Object.values(state.results).map(v => {
+    const pct = v.total ? Math.round(v.correct / v.total * 100) : 0;
+    return `${v.label}: ${v.correct} из ${v.total} (${pct}%)${v.done ? ' — выполнено' : ' — не выполнено'}`;
+  });
+  return `Ученик / Student: ${name}\n\nРезультаты занятия\n\n${lines.join('\n')}\n\nНаграды: ⭐ ${state.rewards.stars} звёзд\n\nДата: ${new Date().toLocaleString('ru-RU')}`;
+}
+
+/* =========================================================
+   ОТПРАВКА РЕЗУЛЬТАТОВ (с именем, без почты)
+   ========================================================= */
+async function sendResults(btn, statusEl, nameInput){
+  const nameVal = (nameInput && nameInput.value.trim()) || state.playerName.trim();
+
+  if (!nameVal){
+    if (statusEl){
+      statusEl.textContent = '✏️ Пожалуйста, напиши имя. / Please enter your name.';
+      statusEl.className = 'send-status warn';
+    }
+    if (nameInput) nameInput.focus();
+    return;
+  }
+
+  state.playerName = nameVal;
+
+  if (btn) btn.disabled = true;
+  if (statusEl){
+    statusEl.textContent = 'Отправляем… / Sending…';
+    statusEl.className = 'send-status';
+  }
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: `Результаты занятия — ${nameVal}`,
+        name: nameVal,
+        message: buildStatsMessage()
+      })
+    });
+
+    const data = await res.json();
+    if (data && data.success){
+      if (statusEl){
+        statusEl.textContent = '✅ Отправлено! / Sent!';
+        statusEl.className = 'send-status ok';
+      }
+      speak('Результаты отправлены', 'ru-RU');
+    } else {
+      if (statusEl){
+        statusEl.textContent = '⚠️ Не удалось отправить. Попробуй ещё раз. / Failed, try again.';
+        statusEl.className = 'send-status warn';
+      }
+    }
+  } catch(e){
+    if (statusEl){
+      statusEl.textContent = '⚠️ Ошибка соединения. / Connection error.';
+      statusEl.className = 'send-status warn';
+    }
+  }
+
+  if (btn) btn.disabled = false;
+}
+
+/* =========================================================
+   ДАННЫЕ
+   ========================================================= */
+const LETTERS = [
+  { l:'s', word:'sun',    emoji:'☀️', ru:'солнце' },
+  { l:'a', word:'apple',  emoji:'🍎', ru:'яблоко' },
+  { l:'t', word:'tiger',  emoji:'🐯', ru:'тигр' },
+  { l:'p', word:'pig',    emoji:'🐷', ru:'свинья' },
+  { l:'i', word:'insect', emoji:'🐛', ru:'насекомое' },
+  { l:'n', word:'nose',   emoji:'👃', ru:'нос' }
+];
+
+const READ = [
+  { w:'pin', e:'📌', ru:'булавка' },
+  { w:'pan', e:'🍳', ru:'сковорода' },
+  { w:'tin', e:'🥫', ru:'банка' },
+  { w:'ant', e:'🐜', ru:'муравей' },
+  { w:'nap', e:'😴', ru:'сон' },
+  { w:'sip', e:'🥤', ru:'глоток' },
+  { w:'tap', e:'🚰', ru:'кран' }
+];
+
+const NUMW = ['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+const COUNT_EMOJI = ['🍎','⭐','🐟','🎈','🍪','🌸','🐞','🍋','🚗','🧸'];
+
+const PRON = [
+  { en:'I',    ru:'я',      e:'🙋' },
+  { en:'you',  ru:'ты',     e:'👉' },
+  { en:'he',   ru:'он',     e:'👦' },
+  { en:'she',  ru:'она',    e:'👧' },
+  { en:'it',   ru:'оно',    e:'🐱' },
+  { en:'we',   ru:'мы',     e:'👨‍👩‍👧' },
+  { en:'they', ru:'они',    e:'👥' }
+];
+
+/* Задание: вставить местоимение из списка */
+const PRON_FILL = [
+  { id:1, ans:'I',   before:'', after:'have 10 pens.',        ru:'У меня есть 10 ручек.',        en:'I have ten pens.' },
+  { id:2, ans:'he',  before:'', after:'is my friend. He is 9.', ru:'Он мой друг. Ему 9 лет.',    en:'He is my friend. He is nine.' },
+  { id:3, ans:'we',  before:'', after:'are pupils. We are 7.',  ru:'Мы ученики. Нам 7 лет.',     en:'We are pupils. We are seven.' },
+  { id:4, ans:'she', before:'', after:'is a girl. She is 8.',   ru:'Она девочка. Ей 8 лет.',     en:'She is a girl. She is eight.' },
+  { id:5, ans:'you', before:'', after:'have 4 cats.',           ru:'У тебя есть 4 кошки.',       en:'You have four cats.' }
+];
+const PRON_WORDBANK = ['you','we','she','he','I'];
+
+const SENT = [
+  { w:['It','is','a','cat'], e:'🐱', ru:'Это кот.' },
+  { w:['It','is','a','dog'], e:'🐶', ru:'Это собака.' },
+  { w:['It','is','a','pig'], e:'🐷', ru:'Это свинья.' },
+  { w:['It','is','a','pin'], e:'📌', ru:'Это булавка.' },
+  { w:['It','is','a','pan'], e:'🍳', ru:'Это сковорода.' }
+];
+
+/* =========================================================
+   ГЛАВНЫЙ ЭКРАН
+   ========================================================= */
+function renderHome(){
+  const r = state.results;
+  const rows = Object.values(r);
+  const earnedBadges = BADGE_META.filter(b => state.rewards.badges[b.key]).length;
+  const progress = Math.round(earnedBadges / BADGE_META.length * 100);
+
+  app.innerHTML = `
+    <div class="home">
+      <div class="hero">
+        <div class="hero-emoji">🐣</div>
+        <h2>Давай учиться! <span class="en">Let's learn!</span></h2>
+      </div>
+
+      <div class="rewards-block">
+        <div class="rewards-head">
+          <h2>🏆 Трекер наград <span class="en">Reward tracker</span></h2>
+          <div class="rewards-stars">⭐ ${state.rewards.stars} звёзд</div>
+        </div>
+        <div class="reward-bar"><div class="reward-bar-fill" style="width:${progress}%"></div></div>
+        <div class="badges">
+          ${BADGE_META.map(b => `
+            <div class="badge ${state.rewards.badges[b.key] ? 'earned' : ''}">
+              <div class="bico">${b.ico}</div>
+              <div class="btitle">${b.title}</div>
+              <div class="ben">${b.en}</div>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="menu">
+        <button class="mcard" data-sec="phonics">
+          <div class="mico">📖</div>
+          <div>
+            <div class="mtitle">Тренажёр чтения</div>
+            <div class="msub">Reading trainer</div>
+          </div>
+          <div class="mstate">${r.phonics.done ? '✅' : '▶'}</div>
+        </button>
+
+        <button class="mcard" data-sec="numbers">
+          <div class="mico">🔢</div>
+          <div>
+            <div class="mtitle">Числа до 10</div>
+            <div class="msub">Numbers 1–10</div>
+          </div>
+          <div class="mstate">${r.numbers.done ? '✅' : '▶'}</div>
+        </button>
+
+        <button class="mcard" data-sec="pronouns">
+          <div class="mico">👤</div>
+          <div>
+            <div class="mtitle">Местоимения</div>
+            <div class="msub">Personal pronouns</div>
+          </div>
+          <div class="mstate">${r.pronouns.done ? '✅' : '▶'}</div>
+        </button>
+
+        <button class="mcard" data-sec="sentences">
+          <div class="mico">📝</div>
+          <div>
+            <div class="mtitle">Предложения</div>
+            <div class="msub">Simple sentences</div>
+          </div>
+          <div class="mstate">${r.sentences.done ? '✅' : '▶'}</div>
+        </button>
+      </div>
+
+      <div class="stats-block" id="stats">
+        <h2>📊 Мои результаты <span class="en">My results</span></h2>
+        <table class="res-table">
+          ${rows.map(v => {
+            const pct = v.total ? Math.round(v.correct / v.total * 100) : 0;
+            return `<tr>
+              <td>${v.label}${v.done ? ' ✅' : ''}</td>
+              <td>${v.correct} / ${v.total} · ${pct}%</td>
+            </tr>`;
+          }).join('')}
+        </table>
+      </div>
+
+      <div class="send-block">
+        <h2>📨 Отправить результаты <span class="en">Send results</span></h2>
+        <p class="send-sub">
+          Напиши имя и нажми на кнопку — результаты отправятся преподавателю.
+          <span class="en">Enter your name and press the button to send the results to the teacher.</span>
+        </p>
+        <label class="send-name">
+          Имя ребёнка / Child's name
+          <input type="text" id="homeName" placeholder="Например: Аня / e.g. Ann"
+                 value="${state.playerName.replace(/"/g,'&quot;')}" required>
+        </label>
+        <button class="primary" id="sendBtnHome">📨 Отправить результаты / Send</button>
+        <div class="send-status" id="sendStatusHome"></div>
+      </div>
+    </div>`;
+
+  $$('.mcard').forEach(b => b.onclick = () => startSection(b.dataset.sec));
+
+  const nameEl = $('#homeName');
+  nameEl.addEventListener('input', () => { state.playerName = nameEl.value; });
+
+  $('#sendBtnHome').onclick = () =>
+    sendResults($('#sendBtnHome'), $('#sendStatusHome'), nameEl);
+}
+
+function startSection(sec){
+  if (sec === 'phonics')   startListen();
+  if (sec === 'numbers')   startCount();
+  if (sec === 'pronouns')  startPronouns();
+  if (sec === 'sentences') startSentences();
+}
+
+/* =========================================================
+   РАЗДЕЛ 1. ТРЕНАЖЁР ЧТЕНИЯ
+   ========================================================= */
+let listenedSet = new Set();
+
+function startListen(){
+  listenedSet = new Set();
+  state.results.phonics.correct = 0;
+  state.results.phonics.total   = 0;
+  renderListen();
+}
+
+function renderListen(){
+  app.innerHTML = `
+    <div class="task">
+      <div class="steps">Шаг 1 из 2 · Step 1 of 2</div>
+
+      <div class="instr">
+        <div class="iru">
+          Нажми на картинку и послушай звук.
+          <button class="say" data-ru="Нажми на картинку и послушай звук.">🔊</button>
+        </div>
+        <div class="ien">Tap the picture and listen to the sound.</div>
+      </div>
+
+      ${hintHTML(
+        'Слушай звук и повторяй вслух. Когда прослушаешь все 6 — нажми «Дальше».',
+        'Listen and repeat aloud. When all 6 are listened to, tap “Next”.'
+      )}
+
+      <div class="grid letters">
+        ${LETTERS.map(x => `
+          <button class="lcard" data-l="${x.l}">
+            <div class="big-letter">${x.l.toUpperCase()}${x.l}</div>
+            <div class="emoji">${x.emoji}</div>
+            <div class="word">${x.word}</div>
+            <div class="ru">${x.ru}</div>
+          </button>`).join('')}
+      </div>
+
+      <div class="hint">
+        Прослушано: <span id="cnt">0</span> из 6 · Listened
+      </div>
+
+      <button class="next" id="next" disabled>Дальше → Next</button>
+    </div>`;
+
+  $$('.lcard').forEach(card => {
+    card.addEventListener('click', () => {
+      const x = LETTERS.find(v => v.l === card.dataset.l);
+      speak(`${x.l}. ${x.word}.`, 'en-US');
+      listenedSet.add(x.l);
+      card.classList.add('on');
+      $('#cnt').textContent = listenedSet.size;
+      if (listenedSet.size === LETTERS.length) $('#next').disabled = false;
+    });
+  });
+
+  $('#next').onclick = startRead;
+}
+
+/* -------- Чтение слов -------- */
+let readQ = [], readI = 0;
+
+function startRead(){
+  readQ = shuffle(READ);
+  readI = 0;
+  renderRead();
+}
+
+function renderRead(){
+  const item = readQ[readI];
+  const others = shuffle(READ.filter(x => x.w !== item.w)).slice(0, 2);
+  const opts = shuffle([item, ...others]);
+  let locked = false, firstTry = true;
+
+  app.innerHTML = `
+    <div class="task">
+      <div class="steps">Шаг 2 из 2 · Слово ${readI + 1} из ${readQ.length}</div>
+
+      <div class="instr">
+        <div class="iru">
+          Прочитай слово и выбери картинку.
+          <button class="say" data-ru="Прочитай слово и выбери картинку.">🔊</button>
+        </div>
+        <div class="ien">Read the word and choose the picture.</div>
+      </div>
+
+      ${hintHTML(
+        'Произнеси слово по буквам, затем выбери подходящую картинку. Кнопка 🔊 поможет услышать слово.',
+        'Say the word letter by letter, then choose the right picture. The 🔊 button plays the word.'
+      )}
+
+      <div class="bigword">
+        <span>${item.w}</span>
+        <button class="say" data-en="${item.w}">🔊</button>
+      </div>
+
+      <div class="opts">
+        ${opts.map(o => `
+          <button class="opt" data-w="${o.w}">${o.e}</button>`).join('')}
+      </div>
+
+      <div class="fb" id="fb"></div>
+    </div>`;
+
+  $$('.say').forEach(b => {
+    b.onclick = e => {
+      e.stopPropagation();
+      if (b.dataset.ru) speak(b.dataset.ru, 'ru-RU');
+      if (b.dataset.en) speak(b.dataset.en, 'en-US');
+    };
+  });
+
+  $$('.opt').forEach(btn => {
+    btn.onclick = () => {
+      if (locked) return;
+      const fb = $('#fb');
+
+      if (btn.dataset.w === item.w){
+        locked = true;
+        btn.classList.add('ok');
+        fb.textContent = `✅ Молодец! ${item.w} — ${item.ru}`;
+        fb.className = 'fb ok';
+        speak(item.w, 'en-US');
+
+        state.results.phonics.total++;
+        if (firstTry) state.results.phonics.correct++;
+
+        setTimeout(() => {
+          readI++;
+          if (readI < readQ.length) renderRead();
+          else finishSection('phonics');
+        }, 1100);
+      } else {
+        firstTry = false;
+        btn.classList.add('no');
+        fb.textContent = '🙂 Попробуй ещё раз. Try again.';
+        fb.className = 'fb warn';
+        setTimeout(() => btn.classList.remove('no'), 700);
+      }
+    };
+  });
+}
+
+/* =========================================================
+   РАЗДЕЛ 2. ЧИСЛА ДО 10
+   ========================================================= */
+let countTasks = [], countI = 0;
+
+function startCount(){
+  state.results.numbers.correct = 0;
+  state.results.numbers.total   = 0;
+  const nums = shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0, 4);
+  countTasks = nums.map(n => ({ n, e: COUNT_EMOJI[randInt(0, COUNT_EMOJI.length - 1)] }));
+  countI = 0;
+  renderCount();
+}
+
+function renderCount(){
+  const t = countTasks[countI];
+  const opts = [t.n];
+  while (opts.length < 3){
+    const x = randInt(1, 10);
+    if (!opts.includes(x)) opts.push(x);
+  }
+  const sorted = shuffle(opts);
+  let locked = false, firstTry = true;
+
+  app.innerHTML = `
+    <div class="task">
+      <div class="steps">Часть 1 из 3 · Посчитай · ${countI + 1} / ${countTasks.length}</div>
+
+      <div class="instr">
+        <div class="iru">
+          Посчитай предметы и выбери слово.
+          <button class="say" data-ru="Посчитай предметы и выбери слово.">🔊</button>
+        </div>
+        <div class="ien">Count the objects and choose the word.</div>
+      </div>
+
+      ${hintHTML(
+        'Считай вслух: one, two, three… Потом найди это слово среди вариантов.',
+        'Count aloud: one, two, three… Then find that word among the options.'
+      )}
+
+      <div class="count-emojis">${t.e.repeat(t.n)}</div>
+
+      <div class="opts">
+        ${sorted.map(n => `<button class="opt wordopt" data-n="${n}">${NUMW[n]}</button>`).join('')}
+      </div>
+
+      <div class="fb" id="fb"></div>
+    </div>`;
+
+  $('.say').onclick = () => speak('Посчитай предметы и выбери слово.', 'ru-RU');
+
+  $$('.opt').forEach(btn => {
+    btn.onclick = () => {
+      if (locked) return;
+      const fb = $('#fb');
+
+      if (+btn.dataset.n === t.n){
+        locked = true;
+        btn.classList.add('ok');
+        fb.textContent = `✅ Верно! ${t.n} — ${NUMW[t.n]}`;
+        fb.className = 'fb ok';
+        speak(NUMW[t.n], 'en-US');
+
+        state.results.numbers.total++;
+        if (firstTry) state.results.numbers.correct++;
+
+        setTimeout(() => {
+          countI++;
+          if (countI < countTasks.length) renderCount();
+          else startMatch();
+        }, 1100);
+      } else {
+        firstTry = false;
+        btn.classList.add('no');
+        fb.textContent = '🙂 Попробуй ещё раз. Try again.';
+        fb.className = 'fb warn';
+        setTimeout(() => btn.classList.remove('no'), 700);
+      }
+    };
+  });
+}
+
+/* -------- Соотнесение: число ↔ слово -------- */
+let matchPairs = [], matchSel = null;
+
+function startMatch(){
+  const nums = shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0, 5).sort((a,b) => a - b);
+  matchPairs = nums.map(n => ({ n, w: NUMW[n], done:false }));
+  matchSel = null;
+  renderMatch();
+}
+
+function renderMatch(){
+  const left  = shuffle(matchPairs);
+  const right = shuffle(matchPairs);
+
+  app.innerHTML = `
+    <div class="task">
+      <div class="steps">Часть 2 из 3 · Соотнеси · Match</div>
+
+      <div class="instr">
+        <div class="iru">
+          Нажми на число, потом на слово.
+          <button class="say" data-ru="Нажми на число, потом на слово.">🔊</button>
+        </div>
+        <div class="ien">Tap a number, then tap the word.</div>
+      </div>
+
+      ${hintHTML(
+        'Слева — числа, справа — слова. Сначала нажми на число, затем на его слово.',
+        'Numbers on the left, words on the right. Tap a number first, then its word.'
+      )}
+
+      <div class="match">
+        <div class="col" id="colL">
+          ${left.map(p => `<button class="mitem" data-n="${p.n}" ${p.done ? 'disabled' : ''}>${p.n}</button>`).join('')}
+        </div>
+        <div class="col" id="colR">
+          ${right.map(p => `<button class="mitem word" data-n="${p.n}" ${p.done ? 'disabled' : ''}>${p.w}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="fb" id="fb">${matchPairs.every(p => p.done) ? '🎉 Всё готово! All done!' : ''}</div>
+      <button class="next" id="next" ${matchPairs.every(p => p.done) ? '' : 'disabled'}>Дальше → Next</button>
+    </div>`;
+
+  $('.say').onclick = () => speak('Нажми на число, потом на слово.', 'ru-RU');
+
+  $$('#colL .mitem').forEach(b => {
+    b.onclick = () => {
+      $$('#colL .mitem').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel');
+      matchSel = +b.dataset.n;
+    };
+  });
+
+  $$('#colR .mitem').forEach(b => {
+    b.onclick = () => {
+      if (matchSel === null) return;
+      const fb = $('#fb');
+      const n = +b.dataset.n;
+
+      if (n === matchSel){
+        const pair = matchPairs.find(p => p.n === n);
+        pair.done = true;
+        state.results.numbers.total++;
+        state.results.numbers.correct++;
+
+        speak(pair.w, 'en-US');
+        $$(`#colL .mitem[data-n="${n}"], #colR .mitem[data-n="${n}"]`)
+          .forEach(el => { el.classList.add('done'); el.disabled = true; el.classList.remove('sel'); });
+
+        matchSel = null;
+        fb.className = 'fb ok';
+        fb.textContent = `✅ ${pair.n} — ${pair.w}`;
+
+        if (matchPairs.every(p => p.done)){
+          $('#next').disabled = false;
+          fb.textContent = '🎉 Всё готово! All done!';
+        }
+      } else {
+        state.results.numbers.total++;
+        b.classList.add('no');
+        fb.className = 'fb warn';
+        fb.textContent = '🙂 Попробуй ещё раз. Try again.';
+        setTimeout(() => b.classList.remove('no'), 700);
+      }
+    };
+  });
+
+  $('#next').onclick = startSpell;
+}
+
+/* -------- Составление числительных из букв -------- */
+let spellTasks = [], spellI = 0;
+
+function startSpell(){
+  const nums = shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0, 3).sort((a,b) => a - b);
+  spellTasks = nums.map(n => ({ n, w: NUMW[n] }));
+  spellI = 0;
+  renderSpell();
+}
+
+function renderSpell(){
+  const t = spellTasks[spellI];
+  const word = t.w;
+  const tiles = shuffle(word.split('').map((ch, i) => ({ ch, id:i })));
+  let built = [];
+  let firstTry = true, locked = false;
+
+  app.innerHTML = `
+    <div class="task">
+      <div class="steps">Часть 3 из 3 · Собери слово · ${spellI + 1} / ${spellTasks.length}</div>
+
+      <div class="instr">
+        <div class="iru">
+          Собери слово из букв.
+          <button class="say" data-ru="Собери слово из букв.">🔊</button>
+        </div>
+        <div class="ien">Build the word from the letters.</div>
+      </div>
+
+      ${hintHTML(
+        'Нажимай на буквы по порядку. Если ошибся — нажми «Стереть».',
+        'Tap the letters in order. If you make a mistake, tap “Erase”.'
+      )}
+
+      <div class="count-emojis">${'🍎'.repeat(t.n)}</div>
+      <div style="text-align:center;font-size:40px;font-weight:800;margin-bottom:6px">${t.n}</div>
+
+      <div class="slots" id="slots"></div>
+      <div class="tiles" id="tiles"></div>
+      <button class="ghost" id="undo">⌫ Стереть / Erase</button>
+      <div class="fb" id="fb"></div>
+    </div>`;
+
+  const slotsEl = $('#slots');
+  const tilesEl = $('#tiles');
+  const fb      = $('#fb');
+
+  $('.say').onclick = () => speak('Собери слово из букв.', 'ru-RU');
+
+  function draw(){
+    slotsEl.innerHTML = word.split('').map((_, i) =>
+      `<div class="slot ${i < built.length ? 'filled' : ''}">${built[i] ? built[i].ch : ''}</div>`
+    ).join('');
+
+    tilesEl.innerHTML = tiles.map(tl => {
+      const used = built.some(b => b.id === tl.id);
+      return `<button class="tile ${used ? 'used' : ''}" data-id="${tl.id}" ${used ? 'disabled' : ''}>${tl.ch}</button>`;
+    }).join('');
+  }
+
+  tilesEl.onclick = e => {
+    if (locked) return;
+    const b = e.target.closest('.tile');
+    if (!b || b.disabled) return;
+    const tl = tiles.find(x => x.id === +b.dataset.id);
+    if (!tl) return;
+
+    built.push(tl);
+    draw();
+
+    if (built.length === word.length) check();
+  };
+
+  $('#undo').onclick = () => {
+    if (locked) return;
+    built.pop();
+    draw();
+  };
+
+  function check(){
+    const got = built.map(b => b.ch).join('');
+
+    if (got === word){
+      locked = true;
+      fb.className = 'fb ok';
+      fb.textContent = `✅ Молодец! ${word}`;
+      speak(word, 'en-US');
+
+      state.results.numbers.total++;
+      if (firstTry) state.results.numbers.correct++;
+
+      setTimeout(() => {
+        spellI++;
+        if (spellI < spellTasks.length) renderSpell();
+        else finishSection('numbers');
+      }, 1200);
+    } else {
+      firstTry = false;
+      fb.className = 'fb warn';
+      fb.textContent = '🙂 Попробуй ещё раз. Try again.';
+      setTimeout(() => { built = []; draw(); fb.textContent = ''; }, 900);
+    }
+  }
+
+  draw();
+}
+
+/* =========================================================
+   РАЗДЕЛ 3. ЛИЧНЫЕ МЕСТОИМЕНИЯ
+   Часть 1: выбор местоимения к картинке
+   Часть 2: вставь нужное местоимение из списка
+   ========================================================= */
+function startPronouns(){
+  state.results.pronouns.correct = 0;
+  state.results.pronouns.total   = 0;
+  startPronounsPicture();
+}
+
+/* -------- Часть 1: выбор местоимения к картинке -------- */
+let pronTasks = [], pronI = 0;
+
+function startPronounsPicture(){
+  pronTasks = shuffle(PRON);
+  pronI = 0;
+  renderPronouns();
+}
+
+function renderPronouns(){
+  const item = pronTasks[pronI];
+  const others = shuffle(PRON.filter(p => p.en !== item.en)).slice(0, 3);
+  const opts = shuffle([item, ...others]);
+  let locked = false, firstTry = true;
+
+  app.innerHTML = `
+    <div class="task">
+      <div class="steps">Местоимения · Часть 1 из 2 · Картинка · ${pronI + 1} / ${pronTasks.length}</div>
+
+      <details class="memo">
+        <summary>📘 Памятка: личные местоимения · Memo (открыть / скрыть)</summary>
+        <div class="memo-grid">
+          ${PRON.map(p => `
+            <div class="memo-item">
+              <div style="font-size:30px">${p.e}</div>
+              <div class="en-p">${p.en}</div>
+              <div class="ru-p">${p.ru}</div>
+            </div>`).join('')}
+        </div>
+      </details>
+
+      <div class="instr">
+        <div class="iru">
+          Выбери подходящее слово.
+          <button class="say" data-ru="Выбери подходящее слово.">🔊</button>
+        </div>
+        <div class="ien">Choose the correct word.</div>
+      </div>
+
+      ${hintHTML(
+        'Посмотри на картинку и подумай: это он, она или оно? Открой памятку, если забыл слово.',
+        'Look at the picture and think: he, she or it? Open the memo if you forgot a word.'
+      )}
+
+      <div class="pic">${item.e}</div>
+      <div class="ru-sent">${item.ru}</div>
+
+      <div class="opts" style="grid-template-columns:repeat(2,1fr)">
+        ${opts.map(o => `<button class="opt" data-en="${o.en}" style="font-size:30px">${o.en}</button>`).join('')}
+      </div>
+
+      <div class="fb" id="fb"></div>
+    </div>`;
+
+  $('.say').onclick = () => speak('Выбери подходящее слово.', 'ru-RU');
+
+  $$('.opt').forEach(btn => {
+    btn.onclick = () => {
+      if (locked) return;
+      const fb = $('#fb');
+
+      if (btn.dataset.en === item.en){
+        locked = true;
+        btn.classList.add('ok');
+        fb.className = 'fb ok';
+        fb.textContent = `✅ ${item.en} — ${item.ru}`;
+        speak(item.en, 'en-US');
+
+        state.results.pronouns.total++;
+        if (firstTry) state.results.pronouns.correct++;
+
+        setTimeout(() => {
+          pronI++;
+          if (pronI < pronTasks.length) renderPronouns();
+          else renderPronounFill();
+        }, 1100);
+      } else {
+        firstTry = false;
+        btn.classList.add('no');
+        fb.className = 'fb warn';
+        fb.textContent = '🙂 Попробуй ещё раз. Try again.';
+        setTimeout(() => btn.classList.remove('no'), 700);
+      }
+    };
+  });
+}
+
+/* -------- Часть 2: вставь нужное местоимение из списка -------- */
+let fillState = null;
+
+function renderPronounFill(){
+  fillState = {
+    bank: PRON_WORDBANK.slice(),
+    selectedWord: null,
+    selectedRow: null,
+    answers: {},
+    rowFirstTry: {},
+    rowLocked: {},
+    solvedCount: 0
+  };
+
+  app.innerHTML = `
+    <div class="task">
+      <div class="steps">Местоимения · Часть 2 из 2 · Вставь слово</div>
+
+      <details class="memo">
+        <summary>📘 Памятка: личные местоимения · Memo (открыть / скрыть)</summary>
+        <div class="memo-grid">
+          ${PRON.map(p => `
+            <div class="memo-item">
+              <div style="font-size:30px">${p.e}</div>
+              <div class="en-p">${p.en}</div>
+              <div class="ru-p">${p.ru}</div>
+            </div>`).join('')}
+        </div>
+      </details>
+
+      <div class="instr">
+        <div class="iru">
+          Выбери слово из списка и поставь его в предложение.
+          <button class="say" data-ru="Выбери слово из списка и поставь его в предложение.">🔊</button>
+        </div>
+        <div class="ien">Choose a word from the list and put it into the sentence.</div>
+      </div>
+
+      ${hintHTML(
+        'Каждое слово используется один раз. Сначала нажми на слово в рамке, потом на пропуск «?» в предложении. Если передумал — нажми на заполненный пропуск, чтобы вернуть слово.',
+        'Each word is used once. Tap a word in the box, then tap the “?” gap in a sentence. To undo, tap a filled gap to return the word.'
+      )}
+
+      <div class="wordbank" id="wordbank">
+        ${PRON_WORDBANK.map(w => `
+          <button class="pchip" data-word="${w}">${w}</button>
+        `).join('')}
+      </div>
+
+      <div class="fill-list" id="fillList">
+        ${PRON_FILL.map(row => `
+          <div class="fill-row" data-id="${row.id}">
+            <span class="fill-num">${row.id}.</span>
+            <button class="fill-pick" data-id="${row.id}" aria-label="Пропуск ${row.id}">?</button>
+            <div class="fill-text">
+              ${row.before ? row.before + ' ' : ''}<span class="after"></span>
+              <span class="fill-ru">(${row.ru})</span>
+            </div>
+            <button class="say" data-en="${row.en}">🔊</button>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="fb" id="fb"></div>
+    </div>`;
+
+  $('.say[data-ru]').onclick = () =>
+    speak('Выбери слово из списка и поставь его в предложение.', 'ru-RU');
+
+  $$('.fill-row .say').forEach(btn => {
+    btn.onclick = () => speak(btn.dataset.en, 'en-US');
+  });
+
+  drawFill();
+
+  $('#wordbank').onclick = e => {
+    const chip = e.target.closest('.pchip');
+    if (!chip || chip.disabled) return;
+    const w = chip.dataset.word;
+
+    if (fillState.selectedWord === w){
+      fillState.selectedWord = null;
+    } else {
+      fillState.selectedWord = w;
+      fillState.selectedRow = null;
+    }
+    drawFill();
+  };
+
+  $('#fillList').onclick = e => {
+    const pick = e.target.closest('.fill-pick');
+    if (!pick) return;
+    const id = +pick.dataset.id;
+
+    if (fillState.answers[id] && !fillState.rowLocked[id]){
+      const oldWord = fillState.answers[id];
+      delete fillState.answers[id];
+      if (!fillState.bank.includes(oldWord)) fillState.bank.push(oldWord);
+      fillState.bank.sort((a,b) => PRON_WORDBANK.indexOf(a) - PRON_WORDBANK.indexOf(b));
+      fillState.selectedWord = oldWord;
+      fillState.selectedRow = null;
+      drawFill();
+      return;
+    }
+
+    if (fillState.selectedWord){
+      placeWord(id, fillState.selectedWord);
+      return;
+    }
+
+    fillState.selectedRow = id;
+    drawFill();
+  };
+
+  function placeWord(id, word){
+    const row = PRON_FILL.find(r => r.id === id);
+    if (fillState.rowLocked[id]) return;
+
+    const fb = $('#fb');
+
+    if (word === row.ans){
+      fillState.answers[id] = word;
+      fillState.rowLocked[id] = true;
+      fillState.selectedWord = null;
+      fillState.selectedRow = null;
+      fillState.bank = fillState.bank.filter(w => w !== word);
+
+      state.results.pronouns.total++;
+      if (fillState.rowFirstTry[id] !== false) state.results.pronouns.correct++;
+      fillState.solvedCount++;
+
+      fb.className = 'fb ok';
+      fb.textContent = `✅ Верно! ${word}`;
+      speak(row.en, 'en-US');
+
+      drawFill();
+
+      if (fillState.solvedCount === PRON_FILL.length){
+        fb.textContent = '🎉 Все местоимения на месте! All done!';
+        setTimeout(() => finishSection('pronouns'), 1100);
+      }
+    } else {
+      fillState.rowFirstTry[id] = false;
+      state.results.pronouns.total++;
+      fb.className = 'fb warn';
+      fb.textContent = '🙂 Не подходит. Попробуй другое слово. Try another word.';
+
+      const pick = $(`.fill-pick[data-id="${id}"]`);
+      if (pick){
+        pick.classList.add('no');
+        setTimeout(() => pick.classList.remove('no'), 700);
+      }
+    }
+  }
+
+  function drawFill(){
+    $$('#wordbank .pchip').forEach(chip => {
+      const w = chip.dataset.word;
+      const used = !fillState.bank.includes(w);
+      chip.disabled = used;
+      chip.classList.toggle('used', used);
+      chip.classList.toggle('sel', fillState.selectedWord === w);
+    });
+
+    PRON_FILL.forEach(row => {
+      const pick = $(`.fill-pick[data-id="${row.id}"]`);
+      const afterSpan = $(`.fill-row[data-id="${row.id}"] .after`);
+      if (!pick || !afterSpan) return;
+
+      const ans = fillState.answers[row.id];
+
+      pick.className = 'fill-pick';
+      if (fillState.rowLocked[row.id]) pick.classList.add('ok');
+      else if (ans) pick.classList.add('filled');
+      else if (fillState.selectedRow === row.id) pick.classList.add('active');
+
+      pick.textContent = ans || '?';
+      afterSpan.textContent = row.after;
+    });
+  }
+}
+
+/* =========================================================
+   РАЗДЕЛ 4. ПРОСТЫЕ ПРЕДЛОЖЕНИЯ
+   ========================================================= */
+let sentTasks = [], sentI = 0;
+
+function startSentences(){
+  state.results.sentences.correct = 0;
+  state.results.sentences.total   = 0;
+  sentTasks = shuffle(SENT);
+  sentI = 0;
+  renderSent();
+}
+
+function renderSent(){
+  const t = sentTasks[sentI];
+  const correct = t.w;
+  const tiles = shuffle(correct.map((w, i) => ({ w, id:i })));
+  let built = [];
+  let firstTry = true, locked = false;
+
+  app.innerHTML = `
+    <div class="task">
+      <div class="steps">Предложение · ${sentI + 1} / ${sentTasks.length}</div>
+
+      <div class="instr">
+        <div class="iru">
+          Составь предложение. Нажимай на слова по порядку.
+          <button class="say" data-ru="Составь предложение. Нажимай на слова по порядку.">🔊</button>
+        </div>
+        <div class="ien">Build the sentence. Tap the words in order.</div>
+      </div>
+
+      ${hintHTML(
+        'Смотри на схему: сначала «It», потом «is», потом «a», потом предмет. Нажми на слово, чтобы поставить его в клетку.',
+        'Look at the scheme: first “It”, then “is”, then “a”, then the object. Tap a word to place it in a slot.'
+      )}
+
+      <div class="scheme">
+        <div class="blk b1">It<small>это</small></div>
+        <div class="blk b2">is<small>есть</small></div>
+        <div class="blk b3">a<small>артикль</small></div>
+        <div class="blk b4">?<small>предмет</small></div>
+      </div>
+
+      <div class="pic">${t.e}</div>
+      <div class="ru-sent">${t.ru}</div>
+
+      <div class="slots sent" id="slots"></div>
+      <div class="tiles" id="tiles"></div>
+      <button class="ghost" id="undo">⌫ Стереть / Erase</button>
+      <div class="fb" id="fb"></div>
+    </div>`;
+
+  const slotsEl = $('#slots');
+  const tilesEl = $('#tiles');
+  const fb      = $('#fb');
+
+  $('.say').onclick = () => speak('Составь предложение. Нажимай на слова по порядку.', 'ru-RU');
+
+  function draw(){
+    slotsEl.innerHTML = correct.map((_, i) =>
+      `<div class="slot ${i < built.length ? 'filled' : ''}">${built[i] ? built[i].w : ''}</div>`
+    ).join('');
+
+    tilesEl.innerHTML = tiles.map(tl => {
+      const used = built.some(b => b.id === tl.id);
+      return `<button class="tile ${used ? 'used' : ''}" data-id="${tl.id}"
+        style="width:auto;min-width:72px;padding:0 14px;font-size:23px" ${used ? 'disabled' : ''}>${tl.w}</button>`;
+    }).join('');
+  }
+
+  tilesEl.onclick = e => {
+    if (locked) return;
+    const b = e.target.closest('.tile');
+    if (!b || b.disabled) return;
+    const tl = tiles.find(x => x.id === +b.dataset.id);
+    if (!tl) return;
+
+    built.push(tl);
+    draw();
+
+    if (built.length === correct.length) check();
+  };
+
+  $('#undo').onclick = () => {
+    if (locked) return;
+    built.pop();
+    draw();
+  };
+
+  function check(){
+    const got = built.map(b => b.w).join(' ');
+    const need = correct.join(' ');
+
+    if (got === need){
+      locked = true;
+      fb.className = 'fb ok';
+      fb.textContent = `✅ ${need} — ${t.ru}`;
+      speak(need, 'en-US');
+
+      state.results.sentences.total++;
+      if (firstTry) state.results.sentences.correct++;
+
+      setTimeout(() => {
+        sentI++;
+        if (sentI < sentTasks.length) renderSent();
+        else finishSection('sentences');
+      }, 1500);
+    } else {
+      firstTry = false;
+      fb.className = 'fb warn';
+      fb.textContent = '🙂 Попробуй ещё раз. Try again.';
+      setTimeout(() => { built = []; draw(); fb.textContent = ''; }, 900);
+    }
+  }
+
+  draw();
+}
+
+/* =========================================================
+   ЗАВЕРШЕНИЕ РАЗДЕЛА + НАГРАДА (без отправки)
+   ========================================================= */
+function finishSection(key){
+  const r = state.results[key];
+  r.done = true;
+
+  const earnedStars = awardSection(key);
+  const pct = r.total ? r.correct / r.total : 0;
+  const stars = '⭐'.repeat(Math.max(1, Math.round(pct * 3)));
+  const badge = BADGE_META.find(b => b.key === key);
+
+  app.innerHTML = `
+    <div class="celebrate">
+      <div class="big-emoji">🎉</div>
+      <h2>Отлично! <span class="en">Great job!</span></h2>
+      <p class="score">Правильно: ${r.correct} из ${r.total}</p>
+      <div class="stars">${stars}</div>
+
+      <div style="background:#FDF3D7;border:2px solid #EBD08A;border-radius:16px;padding:12px;margin:14px 0">
+        <div style="font-size:34px">${badge ? badge.ico : '🏅'}</div>
+        <div style="font-weight:800;color:#7A5911">${badge ? badge.title : 'Награда получена'}</div>
+        <div style="font-size:15px;color:#9A7A3E">+${earnedStars} ⭐ · Всего: ${state.rewards.stars} ⭐</div>
+      </div>
+
+      <p style="font-size:16px;color:#6E7C72;margin:0 0 6px">
+        Результаты можно отправить на главной странице.
+        <span class="en">You can send the results on the main page.</span>
+      </p>
+
+      <button class="primary" id="backHome">
+        🏠 На главную / Home
+      </button>
+    </div>`;
+
+  $('#backHome').onclick = renderHome;
+}
+
+/* =========================================================
+   ИНИЦИАЛИЗАЦИЯ
+   ========================================================= */
+$('#homeBtn').onclick = renderHome;
+$('#resBtn').onclick  = () => {
+  renderHome();
+  setTimeout(() => {
+    const el = $('#stats');
+    if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+  }, 80);
+};
+
+updateTopReward();
+renderHome();
+</script>
+</body>
+</html>
